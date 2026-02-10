@@ -19,7 +19,7 @@ class Article(models.Model): # 테이블명 : article_article
                              blank=True,  # _media/ 폴더에 자동 저장
                              upload_to="article/%Y/%m/%d")
   def save(self, *args, **kwargs):
-    if self.pk:
+    if self.pk:   # 수정 여부(create시 self.pk가 None)
       # db_instance = Article.objects.get(pk=self.pk)
       db_instance = get_object_or_404(Article, pk=self.pk)
       if db_instance.photo and db.instance.photo != self.photo:
